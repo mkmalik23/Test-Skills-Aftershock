@@ -1,62 +1,36 @@
 ---
 name: documentary-script-developer
-description: Research and write documentary scripts that include production-ready, beat-by-beat animation, visual style, and transition directions for automatic video rendering. Use when developing or adapting a documentary script for production.
+description: Research and write Hybrid Noir documentary scripts for The Aftershock (15-25 min) following the 9-stage playbook, with inline `>` / `>>` visual beats, `[S#]` numbered primary sources, `[A]` analysis tags, `[CHECK]` pre-voicing flags, 21-formula hook checks (`aftershock-packaging/scripts/hookscore.py`), and `production_manifest.json` handoff for `aftershock-director`. Use when scouting, researching, scripting, or upgrading any Aftershock episode.
 ---
 
-# Documentary Script Developer
+# Documentary Script Developer (The Aftershock Edition)
 
-Write a documentary script that is both natural to narrate and ready to produce. Develop the story and its visual plan together: every narration beat must specify what the audience sees, how it moves, and how it transitions to the next beat.
+Write gripping, rigorously sourced investigative scripts (`15–25 min`, `2,500–3,800 words`, `165–178 WPM`) that pair verbatim spoken prose with deterministic visual direction (`>` / `>>` / `>>>` inline beats) and a strict source log (`[S1–SN]`).
 
-The handoff target is the `production_manifest.json` contract in the companion `adaptive-documentary-video` skill. Read that skill's `references/production-manifest.md` before creating the manifest. If the companion skill is not installed, include a complete manifest using the same structure in the project output.
+## 1. Stage 2 & Stage 3 Playbook Gates (Log Every Check in `stage-log.md`)
+- **Stage 2 — Research:** Gather primary documents first (court rulings, government filings, UN/TeleGeography/ICPC/FRED reports, official statements). Mark unverified claims or single-source reporting `[A]` (framed explicitly as analysis in narration). Double-check every date, number, and proper noun. Confirm licence-clean visuals exist (`aftershock-archivist`). Gate: `01_Research_Script/outline.md`.
+- **Stage 3 — Script (Last Free Gate Before Credit Day):**
+  1. Read VidIQ script guidance if connected (`vidiq_before_scripts_outlines_and_edits`; check `vidiq_balance` before paid keyword calls).
+  2. Draft **5 opening hooks** against the 21 formulas and score via `aftershock-packaging/scripts/hookscore.py`; keep top 2.
+  3. **0:00–0:45 Turn:** State the concrete incident + stakes in the first 15s and the central promise by 45s. **No channel intro before the hook** (intro sting runs *after* the cold open).
+  4. Draft working title (`aftershock-packaging/scripts/title.py`) + 2–3 word thumbnail hook now so the opening fulfills the packaging promise.
+  5. Attach inline visual beats (`>`, `>>`, `>>>`) to every paragraph so `tools/visual_timeline.py` locks every beat in strict chronological narration order (`times going backwards: none`).
+  6. Plan a balanced **Hybrid Noir visual mix**: **35–50% real motion B-roll video & graded archival plates**, ~35–40% dark-ocean vector / graded satellite maps, ~20–25% primary docs, company clippings (with PD logos), and mechanism diagrams. Zero >7s static holds.
+  7. Keep sentences crisp and speakable (`<= 30 words` max; spell out tricky acronyms/names cleanly for Fish Audio, e.g. `U.S.`, `Sea-Me-We 6`, `TeleGeography`).
+  8. Run `video-critic` on the script draft and resolve all Blockers before creator approval.
 
-## Workflow
+## 2. Script Formatting Standard (`01_Research_Script/script_full.md`)
+- Plain paragraphs = verbatim narration (never modified silently during production).
+- `>` = primary visual beat starting at the paragraph immediately below it; `>>`, `>>>` = sub-beats within that paragraph.
+- `[S#]` = numbered source at end of sentence (resolved in `## Sources` at bottom of script).
+- `[A]` = analytical inference or unverified single-source claim (narrated with explicit hedging: *"believed to"*, *"estimated"*, *"according to..."*).
+- `[CHECK]` = date, number, or ongoing court status to re-verify on voicing day.
+- Write clean `01_Research_Script/script.txt` (narration only) + `01_Research_Script/shot_list.md` (`shot-director` 6-layer specs) + `01_Research_Script/footage_plan.md`.
 
-1. **Understand the assignment.** Identify the topic or draft, central question, audience, tone, target length, aspect ratio, references, available sources, voiceover, and visual constraints. Use reasonable defaults for routine omissions. Ask one focused question only when an unknown would materially change the story or production.
-2. **Research responsibly.** For factual documentaries, verify central claims with reliable sources when research tools are available. Prefer primary records, official reports, archives, museums, and reputable scholarship or journalism. Keep a source list of material actually consulted. If browsing or verification is unavailable, state that and mark claims needing later review.
-3. **Choose a story shape.** Build a clear hook, context, development, turning point, consequences, and evidence-bounded ending as appropriate to the topic. Do not force a mystery structure or invent suspense. State the central question and intended takeaway.
-4. **Choose a visual approach.** Use the script's subject, evidence, emotional arc, audience, and supplied references to set a primary visual style. Route individual beats to maps, documentary boards, diagrams, 3D cutaways, original 2D illustrations, cutout characters, or other modes only when they help explain that beat. Coordinate with `adaptive-documentary-video` when available.
-5. **Write narration and visuals together.** Draft voiceover in clear, speakable language. Split it into short beats at sentence boundaries or meaningful changes in idea. For every beat, define:
-   - exact narration,
-   - story purpose,
-   - a specific, feasible visual action,
-   - rendering mode and consistent style traits,
-   - camera or character movement,
-   - on-screen text and sound only where useful,
-   - transition into and out of the beat, with type and rationale,
-   - any claims or assets needing verification.
-6. **Build the manifest.** Write `script.txt` and valid `production_manifest.json`. Populate exact timings only when derived from voiceover or a reliable timing source. Otherwise leave times null, label the timing estimated, and estimate runtime from spoken words.
-7. **Check the whole production plan.** Ensure every narration beat has a visual, transitions connect adjacent beats, style shifts are motivated, assets are feasible, chronology is clear, and no fabricated evidence or unsupported claims remain.
-
-## Script and factual standards
-
-- Preserve the distinction between established fact, disputed account, theory, simplified explanatory model, and fictional illustration.
-- Never invent quotes, private thoughts, eyewitness testimony, documents, dates, measurements, sources, or motives to improve drama.
-- Treat allegations as allegations; describe uncertainty accurately. Do not diagnose people or imply a single cause when evidence supports several.
-- Label reconstructions and schematic maps/diagrams in the plan so a renderer can mark them clearly. Never direct the renderer to present AI-created or drawn material as authentic archival evidence.
-- Keep violence non-graphic and avoid sensationalizing victims or tragedies.
-- Keep narration separate from visual directions. Only narration is spoken. On-screen text should be short, accurate, and not a substitute for omitted caveats.
-- Cite only sources actually consulted. Put unresolved factual claims in `claims_to_verify` rather than smoothing over uncertainty.
-
-## Animation direction standards
-
-Be concrete enough for a renderer to implement without guessing. Prefer “a pin lands on the city as the route draws east” over “make this dramatic.” Choose transitions according to meaning:
-
-- **Cut:** change of idea, evidence item, or camera setup.
-- **Match cut:** connect related shapes, objects, or words.
-- **Camera travel / map move:** continue through a shared space or geography.
-- **Dissolve:** memory, elapsed time, or a reflective bridge.
-- **Dip to black:** major chapter break or deliberate pause.
-- **Wipe / iris:** only when the reference style or scene logic supports it.
-- **Flash / impact:** brief, rare reveal or impact; not a default transition.
-
-Name transition type, approximate duration when useful, source/target relationship, and reason. Give the first beat an opening transition and the final beat an ending transition.
-
-## Output
-
-Create:
-
-1. **`script.txt`** — narration only, exactly as intended to be spoken.
-2. **`production_manifest.json`** — the renderer handoff with all beats, per-beat visual/animation instructions, style routing, transitions, assets, sources, and unresolved claims.
-3. **A concise production note** — central question, primary style and rationale, estimated word count/runtime, timing source, missing assets, and claims needing verification.
-
-If the user asks only for a script draft, provide the narrated script with inline or tabular visual directions as a preview, but retain the same per-beat requirements. Generate the machine-readable manifest when the user requests rendering or a production-ready script.
+## 3. Non-Negotiable Journalistic & Legal Rules
+- **NEVER put paraphrases in quotation marks.** Only exact verified verbatim quotes get `"..."`; re-typeset document summaries carry `"Summary, re-typeset, not verbatim"`.
+- **NEVER show photos of private individuals** (ship crews, convicted sailors, ordinary citizens) — use dossier name cards only. Public officials use official government PD or CC photos only.
+- **NEVER invent quotes, dates, figures, documents, or citations.**
+- **Label illustrative visuals honestly:** approximate routes say `"Routes illustrative"` or `"as described by [authority]"`; stock clips representing an event say `"Representative footage"`.
+- **Company logos:** Wikimedia public-domain trademark files only, with `"Logos are trademarks of their owners"` on clipping cards and in the YouTube description.
+- **Zero melodrama, zero plagiarism:** learn structure from benchmarks, never copy lines, titles, or assets.
