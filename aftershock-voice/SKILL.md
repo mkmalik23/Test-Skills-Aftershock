@@ -1,17 +1,17 @@
 ---
 name: aftershock-voice
-description: Direct, lightly tag, synthesize, verify, and broadcast-master crisp human documentary narration for The Aftershock using Fish Audio Drama 3 (`tools/fish_vo.py`), Whisper word-accuracy checks (`tools/verify_takes.py`), and local FFmpeg studio condenser mastering (`aexciter` + `deesser` + 2-pass linear `-16 LUFS`). Use on Credit Day after script approval.
+description: Direct, lightly tag, synthesize, verify, and broadcast-master crisp human documentary narration for The Aftershock using Fish Audio Drama 3 (`tools/fish_vo.py`), Whisper word-accuracy checks (`tools/verify_takes.py`), and local FFmpeg transparent documentary mastering (EQ + `deesser` + `acompressor` + 2-pass linear `-16 LUFS`). Use on Credit Day after script approval.
 ---
 
 # The Aftershock — Voice Director (`Fish Audio Drama 3`)
 
 Turn approved verbatim scripts (`01_Research_Script/script_full.md`) into crisp, authoritative studio documentary narration (`-16 LUFS` dry stem) with verified word-level timestamps (`chNN_words.json`). Always consult `fish-audio-sdk/SKILL.md` for SDK details.
 
-## 1. Locked Channel Voice Settings
+## 1. Locked Channel Voice Settings (Permanent Standard — Test A)
 - **Model:** **`drama-3`** (default storytelling master; batch all chapters in one approved Credit Day run after showing character/cost estimate).
-- **Locked Narrator `reference_id`:** **`7979beae74d94abf9393d84d73079247`** (default in `tools/fish_vo.py`).
-- **Target Cadence:** **`165–178 WPM`** (`--speed 1.03`, NEVER `< 1.0`). Crisp, forward-leaning journalism — never slow, drowsy, or theatrical.
-- **Minimal Effective Tagging Formula:**
+- **Locked Narrator `reference_id`:** **`7979beae74d94abf9393d84d73079247`** (default in `tools/fish_vo.py`; **NEVER pass `--ref-audio` overrides** unless explicitly instructed to run a new voice test).
+- **Speed & Cadence:** **`--speed 1.0`** (default in `tools/fish_vo.py`, eliminating server-side time-stretch artifacts; `--temperature 0.78`, `--top-p 0.80`, `--max-words 150` with per-scene resume cache, auto-saving `*_raw.wav`). Always invoke `tools/fish_vo.py` with its locked defaults so zero credits are wasted on mismatched takes.
+- **Minimal Effective Tagging Formula (Test A XML Style):**
   - **ONE** section anchor tag at the start of each chapter/section: `[measured, documentary tone]`.
   - Use `<emphasis>...</emphasis>` sparingly (ONLY on plain English words, **NEVER around digits, numbers, currencies, or acronyms** — Fish Audio `drama-3` can hallucinate stray numbers/stutters right before `<emphasis>` tags on numeric phrases; spell out critical numbers in words like `sixty million euros` when needed).
   - **BANNED tags (cause sleepy drag):** `<slow>`, `[short pause]`, `[inhale]`, ellipses `...`, `[calm storytelling tone]`, or stacking multiple `[bracket]` cues.
@@ -22,15 +22,13 @@ Turn approved verbatim scripts (`01_Research_Script/script_full.md`) into crisp,
 2. **Phonetic Clean Pass:** Spell acronyms/proper nouns cleanly in `script_tagged.txt` so `drama-3` reads them naturally (`U.S.`, `H.M.N.`, `Sea-Me-We 6`, `TeleGeography`, `C-Lion 1`, `bosun`) while keeping `script_full.md` canonical.
 3. **Per-Chapter / Per-Act Takes:** Synthesize chapter-by-chapter via `tools/fish_vo.py` (`condition_on_previous_chunks=True`, `format="wav"`, `48 kHz`). Redoing a single chapter or fixing one line via `drama-3` Audio Infill costs pennies instead of re-voicing 22 minutes.
 
-## 3. Studio Condenser Broadcast Mastering (Baked into `tools/fish_vo.py`)
-Raw Fish Audio `drama-3` is warm/low-mid heavy (`250–600 Hz`) and soft above `5 kHz`. Every take passes through this studio broadcast chain before `-16.0 LUFS` 2-pass linear loudness normalization:
-- `highpass=f=95` (remove sub rumble)
-- `equalizer=f=240:t=q:w=1.1:g=-4.2`, `equalizer=f=450:t=q:w=1.3:g=-2.5` (carve boxy mud)
-- `equalizer=f=3000:t=q:w=1.0:g=3.6`, `equalizer=f=5600:t=q:w=1.3:g=2.8` (consonant clarity & mic presence)
-- `aexciter=level_in=1:level_out=1:amount=2.2:drive=4.5:blend=0:freq=4200:ceil=15000` (studio upper-harmonic sheen)
-- `treble=g=2.6:f=10000:t=q:w=0.7` (open top-end air)
-- `deesser=i=0.35:m=0.5:f=0.5:s=o` (silky Opus-safe sibilance control)
-- `acompressor=threshold=-17dB:ratio=1.8:attack=15:release=140:makeup=1.0` (intimate studio proximity preserving natural dynamics)
+## 3. Transparent Documentary Mastering (Baked into `tools/fish_vo.py`)
+Every take uses `convert_with_timestamps` (`drama-3`) and passes through this transparent documentary chain (`voice_fx`, without `aexciter` or treble boosts) before `-16.0 LUFS` (`TP=-1.5`, `LRA=11`) 2-pass linear loudness normalization (`48 kHz`, mono, `pcm_s24le`; pass `--save-raw` to retain an unmastered `*_raw.wav`):
+- `highpass=f=80` (remove sub rumble)
+- `equalizer=f=240:t=q:w=1.2:g=-2.5` (light low-mid mud cleanup)
+- `equalizer=f=3500:t=q:w=1.2:g=1.2` (subtle vocal presence)
+- `deesser=i=0.15:m=0.3:f=0.5:s=o` (transparent sibilance control)
+- `acompressor=threshold=-18dB:ratio=2.0:attack=15:release=140:makeup=1.0` (gentle dynamic control)
 
 ## 4. Mandatory Verification Gate (`tools/verify_takes.py` + `tools/visual_timeline.py`)
 Run `verify_takes.py` on every chapter WAV before building visuals:

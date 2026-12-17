@@ -18,11 +18,20 @@ Direct, render, mix, and verify 15–25 minute documentaries **100% locally on M
 - **Visual Mix Target (Never Murky, Never Slideshow):**
   - **35–50% Real Motion B-Roll Video & Graded Archival Stills:** Pexels/Pixabay/DVIDS/NASA 1080p MP4 clips (`<video>` inside HyperFrames, lightly noir-graded) + `40–60` unique verified Wikimedia/LOC stills (never recycle a 3-image pool; never repeat any clip >2×).
   - **~35% Geopolitical Maps:** Dark-ocean Natural Earth `10m`/`50m` vector maps for tactical/geopolitical diagrams + graded NASA HLS satellite plates where physical terrain/straits matter, with fixed-size seek-safe GSAP labels (`scale(1/cam.s)`).
-  - **~20–25% Tactile Evidence & Mechanisms:** Angled Bone Paper `PRIMARY_DOC` cards (`420ms` highlighter sweep, `"Summary, re-typeset, not verbatim"`), **Company Clippings** (HQ photo + verified Wikimedia PD logo + `"Logos are trademarks of their owners"`), Polaroid Evidence Boards (public officials/vessels ONLY — never private individuals), and animated `MECHANISM` diagrams (`shot-director` / `still-to-film` / `teardown`).
+  - **~20–25% Tactile Evidence & Mechanisms:** Angled Bone Paper `PRIMARY_DOC` cards (`420ms` highlighter sweep, `"Summary, re-typeset, not verbatim"`), **Company Clippings** (HQ photo + verified Wikimedia PD logo + `"Logos are trademarks of their owners"`), Polaroid Evidence Boards (public officials/vessels ONLY — never private individuals), **Noir Data Cards** *(locked 2026-12-15)* (3-column winner-highlighted stat cards & stacked-unit ratio comparisons on `#09090B` + Amber/Crimson readable in `< 2s`), and animated `MECHANISM` diagrams (`shot-director` / `still-to-film` / `teardown`).
 - **Pacing & Adaptive Rhythm (Zero-Repeat Hard Lock):** Choose shot length dynamically per beat from script & research — **`3.5–5.5s` cuts** during footage-driven passages, **`6–8.5s` layered animated reveals** (route -> pin -> counter -> highlight inside one shot) on dense maps/diagrams. **HARD BLOCKERS (`tools/critic_gate.py pre`):**
-  - **Archival photo max reuse: `<= 1x`** (NEVER repeat the same photo).
-  - **B-roll video clip max reuse: `<= 2x`** (strictly non-overlapping `mediaStart` windows — NEVER repeat the same clip segment).
+  - **Archival photo max reuse: `<= 1x`** (NEVER repeat the same photo); **NASA satellite plate max reuse: `<= 2x`** (`--max-plate 2` blocker in `critic_gate.py pre`).
+  - **B-roll video clip max reuse: `<= 2x`** (strictly non-overlapping `mediaStart` windows — NEVER repeat the same clip segment, NEVER fall back alphabetically into an unrelated global clip pool).
   - **ZERO modulo-looped small cutaway pools**, **ZERO blank black gaps**, **ZERO quoted paraphrases**.
+
+### Mandatory Pre-Export Visual & Editorial Checklist *(Locked 2026-12-17)*
+Before rendering any final episode master, verify all 6 items:
+1. **Badge Typography Floor:** Top-left `.stamp` badges must be `>= 20px`, `font-weight >= 500`, `letter-spacing >= 0.16em`, with verified spelling (`PRODUCER`, `WASTEWATER`, `CHEMICALLY`, `FEW`, dates) so glyphs never blur under 720p/YouTube compression.
+2. **Map Pin & HUD Clearance:** Every `.pin-badge` must use generous padding (`>= 10px 18px`) and explicit `dx/dy` offsets so pins never touch sibling pins or overlap `.hud-bottom` (verify via 1080p frame extracts on dense maps).
+3. **B-Roll Geography & Tech Parity:** Audit every B-roll/archival swap against the exact narrated geography & technology — no green-foliage clips for Mojave desert, no foreign skylines (`Tokyo`) under U.S. regulatory narration (`CFIUS`), no indoor HVAC ducts for tailings ponds, no silicon wafers for permanent magnets, and no glass lab flasks for mine-to-port ore shipping.
+4. **Dynamic Era-Aware Map Labels:** Fallback/regional maps must dynamically render the active beat's year, policy, route, or threshold (`2010`, `Apr 2025 No. 18`, `Oct 2025 0.1%`, `Nov 2026 No. 58`) — NEVER repeat one static pin set across different decades/eras.
+5. **Checklist & Card Sync:** Multi-item `checklist` beats must not be chopped mid-list by the pacing splitter (`noSplit: true` for intro roadmaps) and must reveal items cleanly synced to narration.
+6. **Citation & Framing Parity:** Every `[S#]` footer tag on `press_clipping` / `primary_doc` cards must match `sources_log.json` 1:1, highlight text must match narration phrasing cleanly (e.g., `"modified supply letter of intent"`), and opening title cards must name the exact actor (e.g., `Lynas Rare Earths`, not `Texas`).
 
 ## 1.5. Mandatory Pre-Edit Director Grill (Gate 1.5 — Before EVERY Edit!)
 **NEVER start building or rendering an episode edit until you grill the creator first.** Present:
